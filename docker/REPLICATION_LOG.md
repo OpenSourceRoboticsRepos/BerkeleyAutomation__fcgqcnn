@@ -5,9 +5,9 @@ repo: BerkeleyAutomation__fcgqcnn
 url: https://github.com/BerkeleyAutomation/fcgqcnn
 commit: f1dbd16
 paper: On-Policy Dataset Synthesis for Learning Robot Grasping Policies Using Fully Convolutional Deep Networks
-languages: HTML/JS (project page only); code in BerkeleyAutomation/gqcnn: Python (TensorFlow 1.x)
+languages: "HTML/JS (project page only); code in BerkeleyAutomation/gqcnn: Python (TensorFlow 1.x)"
 ros: none
-upstream_docker: none (project page repo); gqcnn's docker/gpu (CUDA 10.0, Ubuntu 16.04) not used: no Ampere support
+upstream_docker: "none (project page repo); gqcnn's docker/gpu (CUDA 10.0, Ubuntu 16.04) not used: no Ampere support"
 replication_files: CLAUDE.md, Dockerfile, docker/demo/run_fcgqcnn_demo.py
 base_image: ubuntu:20.04
 gpu_required: optional
@@ -15,12 +15,12 @@ data: bundled in gqcnn (PhoXi clutter depth_0..4 + segmasks); downloaded pretrai
 demo: pretrained FC-GQ-CNN parallel-jaw and suction policies plan one grasp on each of 5 bundled PhoXi clutter depth images (GPU), print grasp + Q and save PNGs
 run_command: docker build --progress=plain -t osrr/berkeleyautomation__fcgqcnn:demo . && docker run --rm --gpus all --name osrr_fcgqcnn -v $PWD/out:/out osrr/berkeleyautomation__fcgqcnn:demo
 result: success
-result_detail: FC-GQCNN-4.0-PJ + SUCTION on 5 PhoXi clutter images: 10/10 grasps planned on RTX 3090, Q 0.94-0.999 (mean 0.981), ~0.11 s/plan GPU, ~2.2 s CPU; RESULT: PASS
+result_detail: "FC-GQCNN-4.0-PJ + SUCTION on 5 PhoXi clutter images: 10/10 grasps planned on RTX 3090, Q 0.94-0.999 (mean 0.981), ~0.11 s/plan GPU, ~2.2 s CPU; RESULT: PASS"
 fixes: repo is project page only -> code from BerkeleyAutomation/gqcnn@499a609; dead Box model links -> Google Drive model_zoo mirror + sha256 check; TF 1.15 for Ampere -> nvidia-tensorflow 1.15.5+nv22.12; numpy pinned 1.23.5 (np.object); ruamel.yaml pinned 0.17.21 (YamlConfig load()); PYTHONPATH for gqcnn; headless Agg demo script instead of interactive examples/policy.py
 image_size: 11.3 GB
 build_minutes: 17
 work_minutes: 60
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary

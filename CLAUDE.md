@@ -32,3 +32,10 @@ The default command runs `docker/demo/run_fcgqcnn_demo.py`: both FC models on th
 - `docker/demo/run_fcgqcnn_demo.py`: the headless demo (same steps as `examples/policy.py --fully_conv`: inpaint depth, mask segmask by valid pixels, set FC input size to the image size, query the policy).
 - Pins needed for the 2019/2022 stack: `numpy==1.23.5` (numpy 1.24 removed `np.object`, TF 1.15 import fails), `ruamel.yaml==0.17.21` (autolab-core 1.1.1 `YamlConfig` calls `ruamel.yaml.load()`, removed in 0.18). `PYTHONPATH=/opt/gqcnn` because gqcnn's custom `setup.py develop` does not make the package importable via `pip install -e`.
 - Measured on an RTX 3090: ~0.11 s per FC-GQ-CNN plan on GPU (first call ~6 s incl. cuDNN autotune), ~2.2 s on CPU; mean Q 0.981 over the 10 plans.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/berkeleyautomation__fcgqcnn:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/berkeleyautomation__fcgqcnn:demo osrr/berkeleyautomation__fcgqcnn:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).

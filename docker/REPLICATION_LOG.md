@@ -67,7 +67,8 @@ CPU run: same grasps and mean Q 0.981, median 2.202 s/plan, `RESULT: PASS`. I in
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2019/repos/BerkeleyAutomation__fcgqcnn
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/BerkeleyAutomation__fcgqcnn.git
+cd BerkeleyAutomation__fcgqcnn
 docker build --progress=plain -t osrr/berkeleyautomation__fcgqcnn:demo .
 docker run --rm --gpus all --name osrr_fcgqcnn -v $PWD/out:/out osrr/berkeleyautomation__fcgqcnn:demo
 # CPU only:
